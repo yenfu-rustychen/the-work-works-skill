@@ -2,6 +2,10 @@
 
 **A Claude skill that thinks like a creative director who has studied 441 Cannes Grands Prix.** Paste a brief and get ideas grounded in what has actually won. Ask "has this been done?" before you pitch. Find the winner from another category that already solved your problem.
 
+
+https://github.com/user-attachments/assets/eb8c94d0-38d3-4083-ab3e-f088757cffb3
+
+
 ![Demo: the skill flags an idea that already won, finds a fresh one, then turns a brief into a shortlist](assets/demo.gif)
 
 499 Cannes Lions campaigns from 1999 to 2026 (497 Lion winners, 441 of them Grand Prix winners, counting the Grand Prix for Good and the Titanium Grand Prix), each taken apart the same way:

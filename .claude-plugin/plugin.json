@@ -1,0 +1,10 @@
+{
+  "name": "the-work-works",
+  "version": "1.0.0",
+  "description": "Brainstorm and judge advertising ideas with 499 Cannes Lions winners taken apart: tension, human truth, move, twist, formula and 114 reusable mechanics.",
+  "author": { "name": "yenfu-rustychen", "url": "https://github.com/yenfu-rustychen" },
+  "homepage": "https://the-work-works.vercel.app",
+  "repository": "https://github.com/yenfu-rustychen/the-work-works-skill",
+  "license": "CC-BY-NC-4.0",
+  "keywords": ["advertising", "creativity", "brainstorming", "cannes-lions", "creative-strategy", "marketing"]
+}

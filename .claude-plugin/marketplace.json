@@ -1,0 +1,12 @@
+{
+  "name": "the-work-works",
+  "owner": { "name": "yenfu-rustychen" },
+  "description": "The Work Works: brainstorm with 499 Cannes Lions campaigns taken apart.",
+  "plugins": [
+    {
+      "name": "the-work-works",
+      "source": "./",
+      "description": "Brainstorm and judge advertising ideas with 499 Cannes Lions winners taken apart."
+    }
+  ]
+}

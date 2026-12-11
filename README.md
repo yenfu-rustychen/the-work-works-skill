@@ -2,6 +2,8 @@
 
 **A Claude skill that thinks like a creative director who has studied 441 Cannes Grands Prix.** Paste a brief and get ideas grounded in what has actually won. Ask "has this been done?" before you pitch. Find the winner from another category that already solved your problem.
 
+![Demo: the skill flags an idea that already won, finds a fresh one, then turns a brief into a shortlist](assets/demo.gif)
+
 499 Cannes Lions campaigns from 1999 to 2026 (497 Lion winners, 441 of them Grand Prix winners, counting the Grand Prix for Good and the Titanium Grand Prix), each taken apart the same way:
 
 | | |
@@ -46,6 +48,10 @@ For a brief, the skill finds the closest winners and the cross-category analogie
 **Manually:** copy `skills/the-work-works` into `~/.claude/skills/` (or your project's `.claude/skills/`).
 
 No API keys, no installs: the search script uses only the Python 3 standard library, and every case is plain markdown you can read yourself.
+
+## Live connector (on request)
+
+There is also a live connector that plugs the whole library into Claude through **Settings → Connectors → Add custom connector**. It is always up to date with new cases, and it can show the work's key frames alongside the analysis. Access is by request: [message me on LinkedIn](https://www.linkedin.com/in/yenfu-rustychen/).
 
 ## What's inside
 

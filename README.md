@@ -1,6 +1,7 @@
 <p align="center">
-  <img src="assets/banner.png" alt="The Work Works: a Claude skill for brainstorming advertising ideas with Cannes Lions winners, taken apart into tension, human truth, move, twist and formula" width="100%">
+  <img src="assets/banner-readme.png" alt="The Work Works: a Claude skill for brainstorming advertising ideas with Cannes Lions winners, taken apart into tension, human truth, move, twist and formula" width="100%">
 </p>
+<p align="center"><sub>Independent analysis. Not affiliated with, sponsored or endorsed by Cannes Lions, LIONS or Informa. The Cannes Lions name and logo are trademarks of their owner and are used only to identify the festival whose winners are analysed.</sub></p>
 
 <h1 align="center">The Work Works: brainstorm advertising ideas with 499 Cannes Lions campaigns</h1>
 
@@ -181,7 +182,7 @@ python3 skills/the-work-works/scripts/library.py check "a bank that pays you to 
 - **Awards** were checked against the festival's own archived winners lists where they survive. Where no list survives (none before 2004, and gaps in several categories up to 2007), each card says which trade press or agency source reports the Lion.
 - **Results** are split on every card into **claimed** (by the brand or agency, usually from the case film) and **verified** (independent: filings, regulators, journalism). The gap is often large, and the cards say so.
 - **Juries and controversies** are noted neutrally where sources report them: jurors from the winning agency's network, case-film claims later questioned, work that was pulled or criticised.
-- **It is analysis, not the official record.** This is independent research, not affiliated with or endorsed by Cannes Lions, LIONS, or any brand or agency named. The campaigns, films and images belong to their owners; this repository holds only written analysis and links to the work.
+- **It is analysis, not the official record.** This is independent research, not affiliated with or endorsed by Cannes Lions, LIONS, Informa, or any brand or agency named. The Cannes Lions name and logo are their owner's trademarks. The campaigns, films and images belong to their owners; this repository holds only written analysis and links to the work.
 
 ## What it's not for
 

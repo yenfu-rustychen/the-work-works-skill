@@ -20,12 +20,15 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
+  <a href="#how-it-works">How it works</a> ·
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#featured-winners">Featured winners</a> ·
   <a href="#the-mechanics">Mechanics</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="https://the-work-works.vercel.app">Browse the library</a>
 </p>
+
+> **AI on its own gives you the average of every ad it has read about. This gives it the record of what actually won, and asks it to check every idea against that record before you see it.**
 
 https://github.com/user-attachments/assets/eb8c94d0-38d3-4083-ab3e-f088757cffb3
 
@@ -46,6 +49,34 @@ Every campaign gets the same breakdown, its **Idea DNA**:
 | **Reuse when / avoid when** | where the pattern fits, and where it fails |
 
 On top of that: 114 named **mechanics** (the reusable patterns behind the work) and 26 **problem types** (how briefs actually start: invisible, distrust, sameness, low budget…), each linked to the winners that solved them. Every result is labelled **claimed** (by the brand or agency) or **verified** (by an independent source).
+
+## Why this exists
+
+Ask any AI for campaign ideas and you get confident, familiar answers: often a famous winner with the nouns changed, and nobody in the room notices until the jury does. Creative teams have the opposite problem: the record of what won, why it won and what happened next is scattered across case films that often overstate their own results.
+
+The Work Works puts that record inside Claude, checked and taken apart the same way for every campaign, and makes it part of the process: ideas come from methods with winning precedent, are checked against the library, scored against real anchors, and the pick is stress-tested against real failures.
+
+## How it works
+
+<p align="center">
+  <img src="assets/pipeline.png" alt="How the skill answers a brief: brief, ideas, check, pressure, score, pre-mortem, pages. Ideas are checked against the Cannes Lions record and the pick gets a pre-mortem" width="100%">
+</p>
+
+1. **Brief:** the real problem behind the brief, the category tension and two human truths worth building on.
+2. **Ideas:** drafted with three of twelve ideation methods from different families (take something away, give something a second job, move it into another category, build the proof…), each shown working in Grand Prix winners. For pitches it also suggests "whitespace": mechanics that have solved this kind of problem but are not crowded.
+3. **Check:** each idea is compared with all 499 campaigns, by words and then by formula, and the skill is told to rework anything too close to a past winner.
+4. **Pressure:** how crowded is the idea's pattern among winners, and is it rising or fading? A crowded pattern caps the originality score unless the twist is structurally new.
+5. **Score:** seven weighted criteria (human truth, originality, proof, clarity, brand role, craft, reach), each anchored to a real winner, with rules against inflated scores and a refine loop for ideas that are close.
+6. **Pre-mortem:** ten ways winning work has gone wrong (overclaimed results, purpose that lapsed, partners who objected, consent, scams, culture borrowed without standing), with the real cases, run on the pick.
+7. **Pages:** the best ideas written up like winning case studies, with targets, never invented results.
+
+## What the data says
+
+<p align="center">
+  <img src="assets/trend.png" alt="Dumbbell chart: share of Cannes Lions winners using each mechanic, before 2012 vs 2020 on. Rising: News Timing 5% to 27%, Borrowed Authority 2% to 19%, Built Proof 0% to 8%, System Redesign 0% to 8%. Fading: Participation 38% to 11%, Literalize 25% to 10%, Everyday Surreal 12% to 1%, Ad as Franchise 7% to 0%" width="90%">
+</p>
+
+Because every campaign is tagged with the same mechanics, the library can measure how winning work has changed. Among the campaigns in this curated library, ideas that ask the audience to take part, or that turn a metaphor into an object, were the most common before 2012; since 2020 the winners increasingly ride the news, borrow an authority's weight, or build something real that proves the point. Part of the shift reflects the festival itself, which added Lions after 2012 (Creative Data, Glass, SDGs and others) that reward this kind of work. The skill uses these trends when it judges your ideas. Every mechanic's count and trend: [references/saturation.md](skills/the-work-works/references/saturation.md).
 
 ## What you can ask
 
@@ -74,7 +105,13 @@ On top of that: 114 named **mechanics** (the reusable patterns behind the work) 
 
 **Manually:** copy `skills/the-work-works` into `~/.claude/skills/` (or your project's `.claude/skills/`).
 
-No API keys and nothing to install: the search script uses only the Python 3 standard library, and every case is plain markdown you can read yourself.
+**Other AI agents** (it is a standard agent skill, so it should also work in Cursor, Codex, Gemini CLI and others), with the [skills](https://skills.sh) installer:
+
+```
+npx skills add yenfu-rustychen/the-work-works-skill
+```
+
+No API keys and nothing else to install: the search script uses only the Python 3 standard library, and every case is plain markdown you can read yourself.
 
 ### Live connector (on request)
 
@@ -120,10 +157,14 @@ All 114, with when to use each and what to watch out for: [references/mechanics.
 ```
 skills/the-work-works/
 ├── SKILL.md                 how Claude uses the library
-├── scripts/library.py       brief pack, originality check, search, analogies
+├── scripts/library.py       brief pack, originality check, pattern pressure, whitespace, risks, search
 ├── data/library.json        the library, for the script
 └── references/
     ├── method.md            brief → ideas, step by step; jury check; precedent board
+    ├── methods.md           12 ideation methods in 4 families, each with winners
+    ├── scoring.md           the jury scorecard: 7 weighted criteria anchored to winners
+    ├── premortem.md         10 ways winning ideas went wrong, with the cases
+    ├── saturation.md        every mechanic's count and trend across three eras
     ├── mechanics.md         114 mechanics with their best examples
     ├── problems.md          26 problem types with the winners that solved them
     └── cases/               one card per campaign, plus INDEX.md
@@ -141,6 +182,20 @@ python3 skills/the-work-works/scripts/library.py check "a bank that pays you to 
 - **Results** are split on every card into **claimed** (by the brand or agency, usually from the case film) and **verified** (independent: filings, regulators, journalism). The gap is often large, and the cards say so.
 - **Juries and controversies** are noted neutrally where sources report them: jurors from the winning agency's network, case-film claims later questioned, work that was pulled or criticised.
 - **It is analysis, not the official record.** This is independent research, not affiliated with or endorsed by Cannes Lions, LIONS, or any brand or agency named. The campaigns, films and images belong to their owners; this repository holds only written analysis and links to the work.
+
+## What it's not for
+
+- **Not the official record.** It's independent analysis of Cannes Lions winners, not a replacement for the festival's archive or the work itself.
+- **Not media planning, budgeting or production.** It helps with the idea and the argument for it.
+- **Not a copy machine.** Cases are evidence of what worked; the skill is told to rework anything too close to a past winner, not to reproduce it.
+- **Not finished copy or design.** It writes ideas up like case studies; the craft is still yours.
+
+## Limitations
+
+- **Cannes Lions only, and curated.** The 499 campaigns are mostly Grand Prix winners, not every Lion, so trends are strong signals rather than a census. Work that won elsewhere, or never entered, isn't in the library; the skill is told to name famous outside precedents from general knowledge.
+- **The search matches words, not meaning.** An idea that copies a winner's structure in new words can slip past the first check, which is why the skill also compares formulas itself.
+- **Older years have thinner records.** No official winners lists survive before 2004, so those Lions rest on labelled trade-press sources.
+- **It is a snapshot.** The library grows in batches; the live connector is always the newest version.
 
 Found an error? [Open an issue](https://github.com/yenfu-rustychen/the-work-works-skill/issues) with a source, and it will be fixed.
 
@@ -164,8 +219,11 @@ It compares your idea with the core idea, move, twist and formula of every campa
 **Can it make up results?**
 The skill is told never to: new ideas get targets, not invented numbers, and every result quoted from a past campaign is labelled claimed or verified.
 
+**How is originality scored?**
+In two ways. First, the idea is compared with every campaign in the library (very close, related or no close match). Second, the idea's main pattern is checked for saturation: if many winners already use it, originality is capped unless the twist is structurally new. Both rules are in [references/scoring.md](skills/the-work-works/references/scoring.md).
+
 **Does it work with other AI assistants?**
-The skill format is Claude's. The case cards and mechanics are plain markdown, so any assistant or person can read them, and the search script runs anywhere with Python 3.
+It is written as a standard agent skill, so the `npx skills` installer should add it to Cursor, Codex, Gemini CLI and other agents (only Claude is tested). The case cards and guides are plain markdown, and the search script runs anywhere with Python 3.
 
 ## Cite
 

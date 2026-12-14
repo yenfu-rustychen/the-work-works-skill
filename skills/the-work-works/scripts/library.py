@@ -10,6 +10,9 @@ Standard library only. Run it from anywhere:
   python3 scripts/library.py analogies "<the problem>" [--category beer]
   python3 scripts/library.py case <case-id> [--short]   (--short: Idea DNA, snapshot, results, risks only)
   python3 scripts/library.py mechanic "<mechanic name>"
+  python3 scripts/library.py pressure "<mechanic>" ["<mechanic>" ...]   (how crowded, rising or fading)
+  python3 scripts/library.py whitespace "<the brief or problem>" [--problem distrust]   (proven, less crowded mechanics)
+  python3 scripts/library.py risks "<an idea>"                         (how similar winners went wrong)
 
 Matching is word-based, not semantic: describe briefs and ideas in plain,
 concrete words (brand, category, audience, problem, what happens).
@@ -27,6 +30,17 @@ DATA = json.loads((ROOT / "data" / "library.json").read_text(encoding="utf-8"))
 CASES = DATA["cases"]
 MECHANICS = DATA["mechanics"]          # tag -> {name, what, when, watch}
 PROBLEMS = DATA["problems"]            # tag -> definition
+STATS = DATA.get("mechanic_stats", {})  # tag -> {winners, grand_prix, by_era, trend, level, recent}
+ERAS = DATA.get("eras", [])
+ERA_N = DATA.get("era_sizes", [])
+
+
+def era_shares(by):
+    """Share of each era's winners that used a mechanic, e.g. '16% → 20% → 25%'."""
+    if len(ERA_N) != len(by):
+        return " → ".join(map(str, by))
+    return " → ".join(f"{100 * b / max(1, n):.0f}%" for b, n in zip(by, ERA_N))
+BY_ID = {c["id"]: c for c in CASES}
 INDUSTRY_WORDS = DATA["industry_words"]
 
 NOTE = ("Draft analysis: results are labelled claimed (by the brand or agency) or verified "
@@ -167,6 +181,21 @@ def dna_lines(c, keys):
     return out
 
 
+def pressure_label(tag):
+    s = STATS.get(tag)
+    if not s:
+        return ""
+    return f"{s['level']}, {s['trend']}: {s['winners']} winners; share of winners {era_shares(s['by_era'])} ({', '.join(ERAS)})"
+
+
+def find_mechanic(name):
+    q = name.lower().strip()
+    for t, m in MECHANICS.items():
+        if q in (m["name"].lower(), t, t.split("/", 1)[1], t.split("/", 1)[1].replace("-", " ")):
+            return t
+    return None
+
+
 def plain(tag):
     return tag.split("/", 1)[1].replace("-", " ")
 
@@ -186,7 +215,7 @@ def cmd_brief(text, limit=5):
     top = [c for s, c in sorted(((closeness(c), c) for c in CASES), key=lambda x: -x[0]) if s > 0][:limit]
     own, picked = analogies(text, "", 4, exclude={c["id"] for c in top})
     out = ["# Brief pack", "", NOTE, "", "## What kind of problem this looks like"]
-    out += [f"- {plain(t)}: {d}" for _, t, d in problem_matches(q)[:4]] or ["- (no clear match; judge from the brief)"]
+    out += [f"- {plain(t)}: {PROBLEMS.get(t, '')}" for t in brief_problems(text, 4)] or ["- (no clear match; judge from the brief)"]
     out += ["", "## Closest winners"]
     for c in top:
         out += [f"\n### {head(c)}", link(c)]
@@ -204,10 +233,11 @@ def cmd_brief(text, limit=5):
     out += ["", "## Mechanics worth trying"]
     for t, n in count.most_common(5):
         m = MECHANICS[t]
-        out.append(f"- **{m['name']}** (used by {n} of these winners): {m['what']}")
+        out.append(f"- **{m['name']}** (used by {n} of these winners; overall {pressure_label(t)}): {m['what']}")
         if m["watch"]:
             out.append(f"  - watch out: {m['watch']}")
-    out += ["", "Next: follow references/method.md. Run `check` on every idea before showing it."]
+    out += ["", "Also run `whitespace` for proven mechanics that are less crowded for this problem.",
+            "Next: follow references/method.md. Run `check` on every idea before showing it."]
     return "\n".join(out)
 
 
@@ -238,6 +268,20 @@ def rank_check(idea, limit=5):
     return q, res[: max(1, min(limit, 10))]
 
 
+def guess_mechanics(q, top, n=3):
+    """Mechanics an idea seems to use: tags of the closest cases weighted by closeness, plus matches on the mechanic definitions."""
+    weight = Counter()
+    for cov, _, c in top[:3]:
+        for t in c["tags"]:
+            if t in MECHANICS:
+                weight[t] += cov
+    for t, m in MECHANICS.items():
+        s = score(q, [(m["name"] + " " + m["what"], 1)])
+        if s:
+            weight[t] += 0.05 * s
+    return [t for t, _ in weight.most_common(n)]
+
+
 def level(cov, first=False):
     return "VERY CLOSE" if cov >= (0.38 if first else 0.5) else "RELATED" if cov >= 0.25 else "NO CLOSE MATCH"
 
@@ -254,7 +298,9 @@ def cmd_check_many(ideas):
         if len(q) < 2:
             out += ["", f"## {n}. {idea}", "- Too short: describe what happens, where, for whom."]
             continue
-        out += ["", f"## {n}. {idea}", f"**{level(top[0][0], True) if top else 'NO CLOSE MATCH'}**"]
+        weak = not top or top[0][0] < 0.25
+        out += ["", f"## {n}. {idea}", f"**{level(top[0][0], True) if top else 'NO CLOSE MATCH'}**"
+                + (" (weak matches only: still compare formulas yourself)" if weak else "")]
         for i, (cov, shared, c) in enumerate(top):
             out.append(f"- {level(cov, i == 0)} ({cov:.0%}): {head(c)} · {c['url']} · "
                        f"{c['idea_dna'].get('in_seven_words', '')} · formula: {c['idea_dna'].get('formula', '')[:220]}")
@@ -269,29 +315,23 @@ def cmd_check(idea, limit=5):
     out = ["# Originality check", "", f"Idea: {idea}", "",
            f"**Overall: {verdict}**" + (f" (closest overlap {top[0][0]:.0%})" if top else ""),
            "Overlap is word-level similarity with each winner's core idea, weighted by how rare each word is. "
-           "It says whether the idea repeats a past Cannes Lions winner, not whether it is good.", "", WORD_NOTE, "", "## Closest cases"]
+           "It says whether the idea repeats a past Cannes Lions winner, not whether it is good.", "", WORD_NOTE, "",
+           "## Closest cases" + ("" if top and top[0][0] >= 0.25 else
+                                 " (all weak, under 25% overlap: loose associations, not evidence of originality)")]
     for i, (cov, shared, c) in enumerate(top):
         out += [f"\n### {level(cov, i == 0)} ({cov:.0%}) — {head(c)}", link(c)]
         if shared:
             out.append("- shared words: " + ", ".join(shared[:12]))
         out += dna_lines(c, ("in_seven_words", "move", "twist", "formula"))
-    weight = Counter()
-    for cov, _, c in top[:3]:
-        for t in c["tags"]:
-            if t in MECHANICS:
-                weight[t] += cov
-    for t, m in MECHANICS.items():
-        s = score(q, [(m["name"] + " " + m["what"], 1)])
-        if s:
-            weight[t] += 0.05 * s
-    out += ["", "## Mechanics the idea seems to use"]
-    for t, _ in weight.most_common(3):
+    out += ["", "## Mechanics the idea seems to use (a guess from the closest cases; correct it if wrong)"]
+    for t in guess_mechanics(q, top):
         m = MECHANICS[t]
-        out.append(f"- **{m['name']}**: {m['what']}" + (f"\n  - watch out: {m['watch']}" if m["watch"] else ""))
+        out.append(f"- **{m['name']}** ({pressure_label(t)}): {m['what']}" + (f"\n  - watch out: {m['watch']}" if m["watch"] else ""))
     out += ["", "## What to do with this",
             "- VERY CLOSE: name the case it repeats and change the core (the human truth, the object or the twist), not just the execution.",
             "- RELATED: say what is genuinely new compared with the case, and make that the headline.",
-            "- NO CLOSE MATCH: it doesn't repeat a past winner in this library. Still judge it on clarity, surprise, truth and proof."]
+            "- NO CLOSE MATCH: it doesn't repeat a past winner in this library. Still judge it on clarity, surprise, truth and proof.",
+            "- A crowded mechanic caps originality (see references/scoring.md) unless the twist is structurally new; a fading one also needs a reason to exist now."]
     return "\n".join(out)
 
 
@@ -362,8 +402,121 @@ def cmd_mechanic(name):
     return f"No mechanic called '{name}'." + (" Did you mean: " + ", ".join(near) if near else " See references/mechanics.md.")
 
 
+def cmd_pressure(names):
+    out = ["# Pattern pressure", "",
+           "How often winners in this library used each mechanic, and how its share of each era's winners moved (by launch year; "
+           "eras differ in size, so compare the percentages, not the counts). "
+           "The library is a curated set of mostly Grand Prix winners, so read trends as signals, not census figures."]
+    for name in names:
+        t = find_mechanic(name)
+        if not t:
+            out += ["", f"## {name}", cmd_mechanic(name)]
+            continue
+        m, s = MECHANICS[t], STATS.get(t, {})
+        out += ["", f"## {m['name']}: {s.get('level', '?')}, {s.get('trend', '?')}",
+                f"- {s.get('winners', 0)} winners, {s.get('grand_prix', 0)} with a Grand Prix",
+                "- share of winners: " + ", ".join(
+                    f"{e} {100 * b / max(1, n):.0f}% ({b})" for e, b, n in zip(ERAS, s.get("by_era", []), ERA_N or [1] * 3)),
+                f"- latest: " + "; ".join(f"{head(BY_ID[i])} ({BY_ID[i]['url']})" for i in s.get("recent", []))]
+        lvl, tr = s.get("level"), s.get("trend")
+        if lvl == "crowded":
+            msg = "Juries have seen this many times. Originality is capped unless the truth, object or twist is structurally new; new nouns are not enough."
+        elif lvl == "busy":
+            msg = "Proven and familiar. Say exactly what is new compared with the latest winners above."
+        elif lvl == "open":
+            msg = "Proven but not worn out: good ground."
+        else:
+            msg = "Little precedent among winners: fresh ground, but less evidence it wins. Make the proof and the craft carry it."
+        if tr == "fading":
+            msg += " Its share of winners is falling: give a reason it belongs to now."
+        elif tr == "rising":
+            msg += " Its share is rising: expect juries to compare you with recent winners."
+        elif tr == "too few to tell":
+            msg += " Too few winners to read a trend."
+        out.append(f"- what it means: {msg}")
+    return "\n".join(out)
+
+
+def brief_problems(text, n=3):
+    """Problem types for a brief: the problem tags of its closest winners, plus word matches on the definitions."""
+    q = tokens(text)
+    weight = Counter()
+    near = sorted(((score(q, case_fields(c)), c) for c in CASES), key=lambda x: -x[0])[:10]
+    for s, c in near:
+        if s > 0:
+            for t in c["tags"]:
+                if t.startswith("problem/"):
+                    weight[t] += 1
+    for i, (_, t, _) in enumerate(problem_matches(q)[:3]):
+        weight[t] += 2 - i * 0.5
+    return [t for t, _ in weight.most_common(n)]
+
+
+def cmd_whitespace(text, limit=8, problem=None):
+    q = tokens(text)
+    probs = [p if p.startswith("problem/") else "problem/" + p for p in problem.split(",")] if problem else brief_problems(text)
+    pool = [c for c in CASES if any(p in c["tags"] for p in probs)] if probs else CASES
+    rel = {c["id"]: score(q, case_fields(c)) for c in pool}
+    top_rel = max(rel.values() or [1]) or 1
+    used = Counter(t for c in pool for t in c["tags"] if t in MECHANICS)
+    rows = []
+    for t, n in used.items():
+        s = STATS.get(t, {})
+        crowd = {"crowded": 3, "busy": 2, "open": 1, "rare": 0}.get(s.get("level"), 1)
+        trend = {"rising": -1, "steady": 0, "fading": 1}.get(s.get("trend"), 0)
+        near = max((rel[c["id"]] for c in pool if t in c["tags"]), default=0) / top_rel  # 0..1: how close its best case is to the brief
+        rows.append((crowd + trend - min(n, 3) * 0.5 - near * 1.5, t, n))
+    rows.sort()
+    out = ["# Whitespace: proven but less crowded mechanics", "",
+           "Problem types read from the brief: " + (", ".join(plain(p) for p in probs) or "none detected; showing the whole library"),
+           "Each mechanic below has solved this kind of problem at least once but is not crowded overall. "
+           "Use them as directions to try, then run `check` and `pressure` on what you make."]
+    for _, t, n in rows[:limit]:
+        m = MECHANICS[t]
+        ex = sorted((c for c in pool if t in c["tags"]), key=lambda c: (-rel[c["id"]], -c["award_rank"], -int(c["year"] or 0)))[0]
+        out += ["", f"## {m['name']} ({pressure_label(t)})", f"- what it is: {m['what']}",
+                f"- solved this problem in: {head(ex)} ({ex['url']}): {ex['idea_dna'].get('in_seven_words', '')}"]
+        if m["watch"]:
+            out.append(f"- watch out: {m['watch']}")
+    return "\n".join(out)
+
+
+RISK_WORDS = ("backlash", "criticis", "pulled", "withdrawn", "complain", "regulat", "legal", "lawsuit", "banned", "consent",
+              "privacy", "overclaim", "unverified", "questioned", "scam", "appropriat", "tokenis", "tokeniz", "stunt", "exploit")
+
+
+def cmd_risks(idea, limit=6):
+    q, top = rank_check(idea, 12)
+    if len(q) < 2:
+        return "Describe the idea in at least one full sentence."
+    mechs = guess_mechanics(q, top)
+    close = {c["id"]: cov for cov, _, c in top}
+    scored = []
+    for c in CASES:
+        if not c.get("risks"):
+            continue
+        overlap = score(q, [(" ".join(c["risks"]), 1)])
+        near = close.get(c["id"], 0)
+        if near < 0.15 and overlap < 2:
+            continue  # unrelated to this idea: skip, however colourful its risks
+        s = near * 10 + overlap + sum(1.5 for t in mechs if t in c["tags"])
+        s += min(0.3, 0.1 * sum(1 for r in c["risks"] for w in RISK_WORDS if w in r.lower()))
+        scored.append((s, c))
+    scored.sort(key=lambda x: -x[0])
+    if not scored:
+        return ("# Pre-mortem evidence\n\nNo winner in the library is close enough to this idea to lend its risks. "
+                "Run the pre-mortem in references/premortem.md from the ten failure modes instead.")
+    out = ["# Pre-mortem evidence: how similar winners went wrong", "",
+           "Mechanics the idea seems to use: " + (", ".join(MECHANICS[t]["name"] for t in mechs) or "unclear"),
+           "Risks recorded on the closest winners (criticism, failures and weak spots, not just hypotheticals). "
+           "Use them for the pre-mortem in references/premortem.md."]
+    for s, c in scored[:limit]:
+        out += ["", f"### {head(c)}", c["url"]] + [f"- {r}" for r in c["risks"][:3]]
+    return "\n".join(out)
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("brief", "check", "search", "analogies", "case", "mechanic"):
+    if len(argv) < 2 or argv[0] not in ("brief", "check", "search", "analogies", "case", "mechanic", "pressure", "whitespace", "risks"):
         if argv[:1] == ["search"]:
             argv.append("")
         else:
@@ -395,6 +548,12 @@ def main(argv):
         print(cmd_case(text, bool(opts.get("short"))))
     elif cmd == "mechanic":
         print(cmd_mechanic(text))
+    elif cmd == "pressure":
+        print(cmd_pressure(rest))
+    elif cmd == "whitespace":
+        print(cmd_whitespace(text, limit or 8, opts.get("problem")))
+    elif cmd == "risks":
+        print(cmd_risks(text, limit or 6))
     return 0
 
 

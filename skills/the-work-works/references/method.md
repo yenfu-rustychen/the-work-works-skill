@@ -13,8 +13,10 @@ The pack matches words, so treat it as a first pass, not the answer. Before writ
 
 Write in plain, confident creative language. Never mention the script, tags, ids or this method. Link every case you mention to its page.
 
-1. **The brief in one line**, then the real problem behind it, the category tension, and 2 human truths worth building on.
-2. **Draft** about twice as many ideas as you will show. At least 2 of the ideas you show must come from the "other industries" winners, translated to this brand: keep the human truth, change the object, channel or format.
+**Two depths.** Use the standard process below by default: it should take about a dozen script calls. Add the steps marked **Full** only when the person asks for a pitch, a jury check, "go deep" or "pressure-test these", or when the brief is clearly high-stakes.
+
+1. **The brief in one line**, then the real problem behind it, the category tension, and 2 human truths worth building on. Find truths in the gap between what people say and what they do, in the habit or ritual around the product, and in the thing the category is too polite to admit. A truth should make the audience think "that's me", not "that's a nice sentiment".
+2. **Draft** about twice as many ideas as you will show, using **three methods from three different families** in `references/methods.md` (e.g. "Give something a second job", "Move it into another category", "Build the proof"). Translate at least one "other industries" winner to this brand: keep the human truth, change the object, channel or format. A neighbouring category (a bank for an insurer) doesn't count as another industry. **Full:** also run `whitespace` with the brief and try at least one of its less crowded mechanics.
 3. **Jury pass, before showing anything.** Judge every draft like a tough Cannes juror, against the closest winners:
    - Can it be said in one line?
    - Is it genuinely surprising?
@@ -22,8 +24,10 @@ Write in plain, confident creative language. Never mention the script, tags, ids
    - Can the product really do it, and would it create proof, not just claims?
    - What is the main risk?
 
-   Run `check` on all drafts at once (`check "<idea 1>" "<idea 2>" …`). Drop or rework any that come back VERY CLOSE. Then do the structural check `check` can't: for every idea translated from a case, put your formula next to that case's formula. If yours is the same formula with new nouns, it is VERY CLOSE whatever the score; change the human truth, the object or the twist. Cut the weak ones.
-4. **Shortlist:** a quick table of the surviving ideas: name · one line · jury verdict in a few words (clarity, surprise, truth, proof, main risk) · nearest winner.
+   Run `check` on all drafts at once (`check "<idea 1>" "<idea 2>" …`). Drop or rework any that come back VERY CLOSE. Then do the structural check `check` can't: for every idea translated from a case, put your formula next to that case's formula. If yours is the same formula with new nouns, it is VERY CLOSE whatever the score; change the human truth, the object or the twist. Run `pressure` once with the main mechanic of every survivor (`pressure "<mechanic 1>" "<mechanic 2>" …`).
+
+   Then **score** the survivors with `references/scoring.md` (seven criteria in whole points, with originality capped by `check` and `pressure`). An idea at 3.5–3.9 gets one refine pass on its weakest criterion (**Full:** up to two). Cut what stays under 3.5. If fewer ideas survive than the person asked for, show the ones that do and say so plainly; don't pad the list with weak ideas.
+4. **Shortlist:** a quick table of the surviving ideas: name · one line · score out of 5 and verdict · weakest criterion · nearest winner.
 5. **Idea pages.** Show 3 ideas, or the number the person asked for. Write each one like a winning case, as if it had already been made, but with targets, never invented results. Use the closest winners as the model. Keep each section to 2–4 tight lines, specific to this brand.
 
    **By default use the short page:** title and subtitle, the fact line, the Idea DNA table (in seven words, category tension, human truth, move, twist, formula), then **Snapshot**, **The idea**, **Execution**, **Proof and measures**, **Why it could win**, **Risks** and **Built on**.
@@ -48,7 +52,7 @@ Write in plain, confident creative language. Never mention the script, tags, ids
    - **Built on:** the past winners it learns from (linked) and what is new
 
    **Layout, the same for every idea:** the title as a heading, the subtitle in italics, then one fact line: "Brand · Audience · Lions it fits · Jury verdict". The Idea DNA as a two-column table. Then each section as a bold label with short sentences or 2–4 bullets. No commentary between sections, no repeated caveats, no emojis. A horizontal rule between ideas.
-6. **My pick:** the strongest idea, and what to make or test first.
+6. **My pick:** the strongest idea, and what to make or test first. Run the **pre-mortem** on it with `references/premortem.md`: the 2–3 most likely ways it fails, each with how to prevent it. **Full:** run `risks` first for how the closest real winners went wrong.
 7. **Inspiration board:** 4–6 linked winners, one line each on why it matters to this brief. When you cite a result, say whether it was claimed or verified.
 
 End by offering next steps in plain words, e.g. "Want me to push one of these further, check another idea, or turn this into a pitch board?"
@@ -85,17 +89,12 @@ For a pitch deck: a set of relevant winners, each teaching something different.
 Pressure-test an idea the way a Cannes jury and a sceptical client would.
 
 1. Run `check` with the idea.
-2. Score 1–5, one line of reasoning each:
-   - Clarity: can it be said in seven words?
-   - Human truth
-   - Originality, from `check`
-   - Provability: built proof, a real product, real data
-   - Scale beyond the stunt
-   - Craft potential
-   - Risk: backlash, legal, sensitivity, claims a regulator could challenge
-3. The Lions it could realistically enter, and which close winners those juries rewarded.
-4. The 3 questions a sceptical client or jury president would ask, with the best answer to each.
-5. What would raise the weakest score.
+2. Run `pressure` on its main mechanic.
+3. Score it with `references/scoring.md`: each of the seven criteria 1–5 with one line of reasoning, the weighted total and the verdict. Apply the originality cap.
+4. The pre-mortem: `risks`, then the 2–3 failure modes from `references/premortem.md` that apply, each with how to prevent it. (`risks` matches words; ignore cases it returns that don't resemble the idea.)
+5. The Lions it could realistically enter, and which close winners those juries rewarded.
+6. The 3 questions a sceptical client or jury president would ask, with the best answer to each.
+7. What would raise the weakest score: one refine pass, using a method from `references/methods.md`.
 
 ## What the library has learned about winning work
 

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use The Work Works, please cite it as below."
+title: "The Work Works: 499 Cannes Lions campaigns taken apart"
+type: dataset
+authors:
+  - alias: "yenfu-rustychen"
+repository-code: "https://github.com/yenfu-rustychen/the-work-works-skill"
+url: "https://the-work-works.vercel.app"
+license: CC-BY-NC-4.0
+abstract: "A Claude skill and dataset of 499 Cannes Lions campaigns (1999–2026), each analysed into category tension, human truth, move, twist and a reusable formula, with 114 named creative mechanics and results labelled claimed or verified."
+keywords:
+  - advertising
+  - creativity
+  - Cannes Lions
+  - brainstorming
+  - creative strategy
+  - Claude skill

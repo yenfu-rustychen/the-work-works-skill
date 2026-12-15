@@ -31,9 +31,7 @@
 
 > **AI on its own gives you the average of every ad it has read about. This gives it the record of what actually won, and asks it to check every idea against that record before you see it.**
 
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/eb8c94d0-38d3-4083-ab3e-f088757cffb3"><img src="assets/poster.0e08552d.png" alt="Play the 1-minute tour of The Work Works: from a brief to ideas checked against Cannes Lions winners" width="100%"></a>
-</p>
+https://github.com/user-attachments/assets/9099f474-3777-4df8-9aa3-0dade57ad9c5
 
 ## What is The Work Works?
 

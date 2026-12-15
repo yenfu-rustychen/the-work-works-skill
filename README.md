@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/banner-readme.png" alt="The Work Works: a Claude skill for brainstorming advertising ideas with Cannes Lions winners, taken apart into tension, human truth, move, twist and formula" width="100%">
+  <img src="assets/banner-readme.png" alt="The Work Works: your second creative director, a Claude skill for brainstorming advertising ideas with Cannes Lions winners taken apart into tension, human truth, move, twist and formula" width="100%">
 </p>
 <p align="center"><sub>Independent analysis. Not affiliated with, sponsored or endorsed by Cannes Lions, LIONS or Informa. The Cannes Lions name and logo are trademarks of their owner and are used only to identify the festival whose winners are analysed.</sub></p>
 
-<h1 align="center">The Work Works: brainstorm advertising ideas with 499 Cannes Lions campaigns</h1>
+<h1 align="center">The Work Works: your second creative director</h1>
 
 <p align="center">
-  <b>A free Claude skill that thinks like a creative director who has studied 441 Cannes Grands Prix.</b><br>
+  <b>Brainstorm, check and score advertising ideas. Every idea checked against 499 Cannes Lions campaigns, 441 of them Grand Prix winners.</b><br>
   Paste a brief and get ideas grounded in what has actually won. Ask "has this been done?" before you pitch.
 </p>
 

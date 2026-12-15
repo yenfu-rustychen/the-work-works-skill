@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-readme.png" alt="The Work Works: your CD’s CD (the creative director’s creative director), a Claude skill for brainstorming advertising ideas with Cannes Lions winners taken apart into tension, human truth, move, twist and formula" width="100%">
+  <img src="assets/banner-readme.614d1da2.png" alt="The Work Works: your CD’s CD (the creative director’s creative director), a Claude skill for brainstorming advertising ideas with Cannes Lions winners taken apart into tension, human truth, move, twist and formula" width="100%">
 </p>
 <p align="center"><sub>Independent analysis. Not affiliated with, sponsored or endorsed by Cannes Lions, LIONS or Informa. The Cannes Lions name and logo are trademarks of their owner and are used only to identify the festival whose winners are analysed.</sub></p>
 
@@ -60,7 +60,7 @@ The Work Works puts that record inside Claude, checked and taken apart the same 
 ## How it works
 
 <p align="center">
-  <img src="assets/pipeline.png" alt="How the skill answers a brief: brief, ideas, check, pressure, score, pre-mortem, pages. Ideas are checked against the Cannes Lions record and the pick gets a pre-mortem" width="100%">
+  <img src="assets/pipeline.6bf13f41.png" alt="How the skill answers a brief: brief, ideas, check, pressure, score, pre-mortem, pages. Ideas are checked against the Cannes Lions record and the pick gets a pre-mortem" width="100%">
 </p>
 
 1. **Brief:** the real problem behind the brief, the category tension and two human truths worth building on.
@@ -74,7 +74,7 @@ The Work Works puts that record inside Claude, checked and taken apart the same 
 ## What the data says
 
 <p align="center">
-  <img src="assets/trend.png" alt="Dumbbell chart: share of Cannes Lions winners using each mechanic, before 2012 vs 2020 on. Rising: News Timing 5% to 27%, Borrowed Authority 2% to 19%, Built Proof 0% to 8%, System Redesign 0% to 8%. Fading: Participation 38% to 11%, Literalize 25% to 10%, Everyday Surreal 12% to 1%, Ad as Franchise 7% to 0%" width="90%">
+  <img src="assets/trend.012f5a38.png" alt="Dumbbell chart: share of Cannes Lions winners using each mechanic, before 2012 vs 2020 on. Rising: News Timing 5% to 27%, Borrowed Authority 2% to 19%, Built Proof 0% to 8%, System Redesign 0% to 8%. Fading: Participation 38% to 11%, Literalize 25% to 10%, Everyday Surreal 12% to 1%, Ad as Franchise 7% to 0%" width="90%">
 </p>
 
 Because every campaign is tagged with the same mechanics, the library can measure how winning work has changed. Among the campaigns in this curated library, ideas that ask the audience to take part, or that turn a metaphor into an object, were the most common before 2012; since 2020 the winners increasingly ride the news, borrow an authority's weight, or build something real that proves the point. Part of the shift reflects the festival itself, which added Lions after 2012 (Creative Data, Glass, SDGs and others) that reward this kind of work. The skill uses these trends when it judges your ideas. Every mechanic's count and trend: [references/saturation.md](skills/the-work-works/references/saturation.md).

@@ -237,7 +237,7 @@ def cmd_brief(text, limit=5):
         if m["watch"]:
             out.append(f"  - watch out: {m['watch']}")
     out += ["", "Also run `whitespace` for proven mechanics that are less crowded for this problem.",
-            "Next: follow references/method.md. Run `check` on every idea before showing it."]
+            "Next: follow references/workflow.md. Run `check` on every idea before showing it."]
     return "\n".join(out)
 
 

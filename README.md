@@ -161,8 +161,8 @@ skills/the-work-works/
 ├── scripts/library.py       brief pack, originality check, pattern pressure, whitespace, risks, search
 ├── data/library.json        the library, for the script
 └── references/
-    ├── method.md            brief → ideas, step by step; jury check; precedent board
-    ├── methods.md           12 ideation methods in 4 families, each with winners
+    ├── workflow.md          brief → ideas, step by step; jury check; precedent board
+    ├── ideation-methods.md  12 ideation methods in 4 families, each with winners
     ├── scoring.md           the jury scorecard: 7 weighted criteria anchored to winners
     ├── premortem.md         10 ways winning ideas went wrong, with the cases
     ├── saturation.md        every mechanic's count and trend across three eras

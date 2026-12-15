@@ -37,7 +37,7 @@ Score each criterion in whole points from 1 to 5. Multiply by the weight, add up
 
 ## The refine loop
 
-When an idea lands at 3.5–3.9 (or at 4.0–4.4 with one clearly weak criterion), don't just reword it. Work on its weakest criterion with a different method from `references/methods.md`:
+When an idea lands at 3.5–3.9 (or at 4.0–4.4 with one clearly weak criterion), don't just reword it. Work on its weakest criterion with a different method from `references/ideation-methods.md`:
 - weak **truth**: go back to the tension; find what people say versus what they do.
 - weak **originality**: change the object, the channel or the twist (try a method from another family), or move to a less crowded mechanic with `whitespace`.
 - weak **proof**: use "Build the proof": what could the brand make or change for real?

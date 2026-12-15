@@ -16,7 +16,7 @@ Write in plain, confident creative language. Never mention the script, tags, ids
 **Two depths.** Use the standard process below by default: it should take about a dozen script calls. Add the steps marked **Full** only when the person asks for a pitch, a jury check, "go deep" or "pressure-test these", or when the brief is clearly high-stakes.
 
 1. **The brief in one line**, then the real problem behind it, the category tension, and 2 human truths worth building on. Find truths in the gap between what people say and what they do, in the habit or ritual around the product, and in the thing the category is too polite to admit. A truth should make the audience think "that's me", not "that's a nice sentiment".
-2. **Draft** about twice as many ideas as you will show, using **three methods from three different families** in `references/methods.md` (e.g. "Give something a second job", "Move it into another category", "Build the proof"). Translate at least one "other industries" winner to this brand: keep the human truth, change the object, channel or format. A neighbouring category (a bank for an insurer) doesn't count as another industry. **Full:** also run `whitespace` with the brief and try at least one of its less crowded mechanics.
+2. **Draft** about twice as many ideas as you will show, using **three methods from three different families** in `references/ideation-methods.md` (e.g. "Give something a second job", "Move it into another category", "Build the proof"). Translate at least one "other industries" winner to this brand: keep the human truth, change the object, channel or format. A neighbouring category (a bank for an insurer) doesn't count as another industry. **Full:** also run `whitespace` with the brief and try at least one of its less crowded mechanics.
 3. **Jury pass, before showing anything.** Judge every draft like a tough Cannes juror, against the closest winners:
    - Can it be said in one line?
    - Is it genuinely surprising?
@@ -94,7 +94,7 @@ Pressure-test an idea the way a Cannes jury and a sceptical client would.
 4. The pre-mortem: `risks`, then the 2–3 failure modes from `references/premortem.md` that apply, each with how to prevent it. (`risks` matches words; ignore cases it returns that don't resemble the idea.)
 5. The Lions it could realistically enter, and which close winners those juries rewarded.
 6. The 3 questions a sceptical client or jury president would ask, with the best answer to each.
-7. What would raise the weakest score: one refine pass, using a method from `references/methods.md`.
+7. What would raise the weakest score: one refine pass, using a method from `references/ideation-methods.md`.
 
 ## What the library has learned about winning work
 

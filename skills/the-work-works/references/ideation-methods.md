@@ -106,4 +106,4 @@ Deliberately write the most offensive, expensive, boring or illegal answer to th
 
 ## After drafting
 
-Go back to the jury pass in `references/method.md`: it covers checking, pattern pressure, scoring and the pre-mortem.
+Go back to the jury pass in `references/workflow.md`: it covers checking, pattern pressure, scoring and the pre-mortem.

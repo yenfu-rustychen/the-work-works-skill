@@ -30,8 +30,8 @@ Use this to help people think, not to copy. The cases are evidence of what worke
   - `pressure "<mechanic>" ["<mechanic>" …]`: how crowded a mechanic is among the winners, and whether it is rising or fading since 2020.
   - `whitespace "<brief>" [--problem distrust]`: mechanics that have solved this kind of problem but are not crowded: fresh directions with precedent.
   - `risks "<idea>"`: how the closest winners were criticised or went wrong, for the pre-mortem.
-- `references/method.md`: how to answer a brief, step by step, and the other modes (originality check, analogies, precedent board, jury check). **Read it before answering a brief.**
-- `references/methods.md`: twelve ideation methods in four families, each with Cannes winners that show it working.
+- `references/workflow.md`: how to answer a brief, step by step, and the other modes (originality check, analogies, precedent board, jury check). **Read it before answering a brief.**
+- `references/ideation-methods.md`: twelve ideation methods in four families, each with Cannes winners that show it working.
 - `references/scoring.md`: the jury scorecard: seven weighted criteria anchored to real winners, honesty rules, and the refine loop.
 - `references/premortem.md`: ten ways winning ideas have gone wrong, with the real cases, for the pre-mortem on your pick.
 - `references/saturation.md`: every mechanic with its count, Grands Prix and trend across three eras.
@@ -45,13 +45,13 @@ Run the script from this skill's folder, e.g. `python3 scripts/library.py brief 
 
 | The person… | Do this |
 |---|---|
-| Shares a brief, a client problem, or asks for ideas, concepts, a campaign or a pitch | `brief` with the full brief text, then follow **Answer a brief** in `references/method.md` |
+| Shares a brief, a client problem, or asks for ideas, concepts, a campaign or a pitch | `brief` with the full brief text, then follow **Answer a brief** in `references/workflow.md` |
 | Asks "has this been done?", "is this original?", "too close to anything?" | `check`, then open the closest one or two cards and compare properly |
 | Wants examples ("cases like…", "who did…", "the best work on…") | `search` (add `--tag` for a problem or mechanic), then open the cards you cite |
 | Wants ideas from outside their category | `analogies`, then translate each move into their world |
 | Asks about a specific campaign | `case` |
 | Asks how a pattern works ("what is a Trojan horse idea?") | `mechanic`, or look it up in `references/mechanics.md` |
-| Wants an idea pressure-tested | Jury check in `references/method.md` (scores with `references/scoring.md`) |
+| Wants an idea pressure-tested | Jury check in `references/workflow.md` (scores with `references/scoring.md`) |
 | Wants fresh territory ("what hasn't been done?", "something different") | `whitespace`, then `pressure` on the directions you like |
 | Asks what could go wrong | `risks`, then the pre-mortem in `references/premortem.md` |
 
